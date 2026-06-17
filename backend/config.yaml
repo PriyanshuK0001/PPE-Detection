@@ -1,0 +1,56 @@
+# How often to actually run the PPE model (seconds).
+ppe_inference_interval: 1.0
+
+# Minimum seconds between console log lines.
+log_min_interval: 2.0
+
+# ===== Model paths (relative to backend/) =====
+models:
+  person_detector: "yolov8n.pt"
+  ppe_backend: "local"
+  ppe_detector_local: "../models/pretrained/ppe_full.pt"
+  ppe_detector_roboflow:
+    model_id: ""
+    api_key_env: "ROBOFLOW_API_KEY"
+    inference_interval_seconds: 0.5
+
+# ===== Camera list =====
+# Each entry starts a separate detection loop and appears in the dashboard dropdown.
+# type: "webcam" | "rtsp" | "file"
+# enabled: false  → camera skipped at startup (shows OFFLINE in dashboard)
+cameras:
+  - id: "CAM-01"
+    name: "CRUSHER-A"
+    type: "webcam"
+    webcam_index: 0
+    risk: "high"
+    enabled: true
+
+  - id: "CAM-02"
+    name: "EZVIZ-CAM"
+    type: "rtsp"
+    rtsp_url: "rtsp://admin:VZKTKE@192.168.0.43:554/ch1/main"
+    risk: "high"
+    enabled: true
+
+  - id: "CAM-03"
+    name: "OFFICE-GATE"
+    type: "rtsp"
+    rtsp_url: ""          # e.g. rtsp://admin:pass@192.168.1.101:554/stream1
+    risk: "low"
+    enabled: false        # set to true once rtsp_url is filled
+
+# ===== Detection thresholds =====
+detection:
+  confidence_threshold: 0.40
+  iou_threshold: 0.45
+
+# ===== PPE-to-person matching =====
+ppe_matching:
+  containment_ratio: 0.35
+  infer_missing_when_absent: true
+
+# ===== Output =====
+output:
+  show_video_window: false
+  alert_on_missing_only: false

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+
+# Model weights (large files — store separately)
+*.pt
+*.onnx
+*.engine
+models/pretrained/.cache/
+
+# Training outputs
+backend/runs/
+backend/snapshots/
+backend/training_data/raw/
+
+# OpenVINO compiled model
+backend/yolov8n_openvino_model/
+
+# Node
+node_modules/
+web/dist/
+web/.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+nohup.out
+
+# IDE
+.vscode/
+.idea/

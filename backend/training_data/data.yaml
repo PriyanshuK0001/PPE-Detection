@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 4
+names: ['gloves-in-pocket', 'gloves-on-both-hands', 'holding-gloves-in-hand', 'one-hand-only']
+
+roboflow:
+  workspace: priyanshus-workspace-q7s7o
+  project: ppe-gloves-nwtjq
+  version: dataset
+  license: Private
+  url: https://app.roboflow.com/priyanshus-workspace-q7s7o/ppe-gloves-nwtjq/dataset
